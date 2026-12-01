@@ -66,4 +66,4 @@ function NavigatorLogin({onlogin}){
     );
 }
 
-export default login
+export default NavigatorLogin;

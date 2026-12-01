@@ -6,7 +6,7 @@ import FormacionAcademica from './components/FormularioAcademico';
 import ExperienciaLaboral from './components/FormularioExperiencia';
 import VistaPrevia from './components/VistaPrevia';
 import Footer from './components/Footer';
-import Login from './components/NavigatorLogin';
+import Login from './components/login';
 
 import './App.css';
 import { cerrarSesion } from '../services/api';
