@@ -370,34 +370,78 @@ padding: 25px;
 font-size: 1.6rem;
 }
 }
+
+
 /* ============================= */
-/* DISEÑO DEL INICIO DE SESIÓN   */
+/* INICIO DE SESIÓN Y REGISTRO   */
 /* ============================= */
 
 .login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #f3f4f6;
+}
+
+/* Tarjeta del inicio de sesión */
+
+.login-card {
     width: 100%;
     max-width: 400px;
-    margin: 80px auto;
     padding: 35px;
     background-color: #ffffff;
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
-    text-align: left;
 }
 
-.login-container h2 {
+/* Tarjeta del registro */
+
+.login-card.registro {
+    max-width: 650px;
+}
+
+/* Títulos */
+
+.login-card h2 {
     color: #20354d;
     font-size: 26px;
     text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.login-subtitulo {
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
     margin-bottom: 30px;
 }
+
+/* Distribución del formulario */
+
+.login-formulario {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* Distribución del registro */
+
+.login-card.registro .login-formulario {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Campos del formulario */
 
 .login-container .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 20px;
+    min-width: 0;
 }
 
 .login-container label {
@@ -414,6 +458,7 @@ font-size: 1.6rem;
     background-color: #ffffff;
     color: #333333;
     font-size: 14px;
+    font-family: inherit;
     box-sizing: border-box;
     outline: none;
     transition: 0.2s;
@@ -424,7 +469,10 @@ font-size: 1.6rem;
     box-shadow: 0 0 0 3px rgba(36, 70, 109, 0.1);
 }
 
-.login-container button {
+/* Botón principal */
+
+.login-formulario > button[type="submit"] {
+    grid-column: 1 / -1;
     width: 100%;
     padding: 13px;
     background-color: #24466d;
@@ -433,31 +481,104 @@ font-size: 1.6rem;
     border-radius: 8px;
     font-size: 15px;
     font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
     transition: 0.2s;
 }
 
-.login-container button:hover {
+.login-formulario > button[type="submit"]:hover {
     background-color: #193653;
 }
 
-.login-container button:disabled {
+.login-formulario button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-.login-container form > p {
-    color: #dc2626;
-    font-size: 13px;
-    margin-bottom: 15px;
+/* Enlace para cambiar de formulario */
+
+.login-enlace {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
 }
 
-/* Diseño adaptable a celulares */
+.login-enlace button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #24466d;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
 
-@media (max-width: 480px) {
+.login-enlace button:hover {
+    color: #193653;
+    text-decoration: underline;
+}
+
+/* Mensajes del formulario */
+
+.login-mensaje {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Mensaje de error */
+
+.login-mensaje.error {
+    color: #dc2626;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+/* Mensaje de registro exitoso */
+
+.login-mensaje.exito {
+    color: #166534;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+/* Información de la contraseña */
+
+.login-nota {
+    grid-column: 1 / -1;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ============================= */
+/* DISEÑO RESPONSIVE             */
+/* ============================= */
+
+@media (max-width: 650px) {
+
     .login-container {
-        width: 90%;
-        margin: 40px auto;
+        padding: 25px 15px;
+    }
+
+    .login-card {
         padding: 25px;
     }
+
+    .login-card.registro {
+        max-width: 400px;
+    }
+
+    .login-card.registro .login-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card h2 {
+        font-size: 24px;
+    }
 }
+
